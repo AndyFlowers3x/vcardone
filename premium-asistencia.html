@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asistencia Personalizada · VCard-TMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#000;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+.prem-header{background:#111;border-bottom:1px solid #2c2c2e;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.back-btn{background:none;border:none;color:#aa7444;font-size:18px;cursor:pointer;padding:6px;border-radius:8px;transition:background 0.2s}
+.back-btn:hover{background:#1c1c1e}
+.prem-header h1{font-size:18px;font-weight:700}
+.prem-header .icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#059669,#047857);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.page-body{flex:1;padding:24px 20px;max-width:600px;margin:0 auto;width:100%}
+.hero-card{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:16px;padding:28px;text-align:center;margin-bottom:24px}
+.hero-card .hero-icon{font-size:56px;margin-bottom:16px}
+.hero-card h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.hero-card p{color:#8e8e93;font-size:14px;line-height:1.6}
+.contact-card{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:16px;padding:20px;margin-bottom:16px;display:flex;flex-direction:column;gap:16px}
+.contact-item{display:flex;align-items:center;gap:14px}
+.contact-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.contact-info h3{font-size:14px;font-weight:700;margin-bottom:2px}
+.contact-info p{color:#8e8e93;font-size:12px}
+.contact-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:12px;border:none;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;color:#fff;transition:transform 0.15s,opacity 0.2s;font-family:'Inter',sans-serif}
+.contact-btn:active{transform:scale(0.97);opacity:0.9}
+.wa-btn{background:linear-gradient(135deg,#25d366,#128c7e)}
+.call-btn{background:linear-gradient(135deg,#4caf50,#2e7d32)}
+.hours-card{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:16px;padding:20px}
+.hours-card h3{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:#aa7444}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #2c2c2e;font-size:13px}
+.hours-row:last-child{border-bottom:none}
+.hours-label{color:#8e8e93}
+.hours-val{font-weight:600}
+.badge-online{display:inline-flex;align-items:center;gap:5px;background:rgba(48,209,88,0.15);color:#30d158;border:1px solid rgba(48,209,88,0.3);border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700;margin-top:12px}
+.badge-online::before{content:'';width:7px;height:7px;background:#30d158;border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@media(max-width:480px){.page-body{padding:16px}}
+</style>
+</head>
+<body>
+<div class="prem-header">
+  <button class="back-btn" onclick="window.history.back()"><i class="fas fa-arrow-left"></i></button>
+  <div class="icon"><i class="fas fa-headset"></i></div>
+  <div>
+    <h1>Asistencia Personalizada</h1>
+    <p style="color:#8e8e93;font-size:12px;">Soporte directo con nuestro equipo</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="hero-card">
+    <div class="hero-icon">🎧</div>
+    <h2>Estamos aquí para ayudarte</h2>
+    <p>Nuestro equipo especializado está disponible para asistirte con tu vCard, integración a páginas web, configuración de redes sociales y más.</p>
+    <div class="badge-online">En línea ahora</div>
+  </div>
+
+  <div class="contact-card">
+    <div class="contact-item">
+      <div class="contact-icon" style="background:linear-gradient(145deg,#25d366,#128c7e)"><i class="fab fa-whatsapp"></i></div>
+      <div class="contact-info">
+        <h3>WhatsApp Directo</h3>
+        <p>Respuesta en menos de 1 hora</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon" style="background:linear-gradient(145deg,#4caf50,#2e7d32)"><i class="fas fa-phone"></i></div>
+      <div class="contact-info">
+        <h3>Llamada de Servicio</h3>
+        <p>+1 (972) 607-0170</p>
+      </div>
+    </div>
+    <a href="https://wa.me/19726070170?text=Hola,%20necesito%20asistencia%20con%20mi%20vCard%20Premium" 
+       class="contact-btn wa-btn" target="_blank">
+      <i class="fab fa-whatsapp"></i> Abrir WhatsApp
+    </a>
+    <a href="tel:+19726070170" class="contact-btn call-btn">
+      <i class="fas fa-phone"></i> Llamar Ahora
+    </a>
+  </div>
+
+  <div class="hours-card">
+    <h3><i class="fas fa-clock"></i> Horario de Atención</h3>
+    <div class="hours-row"><span class="hours-label">Lunes – Viernes</span><span class="hours-val">9:00 AM – 6:00 PM</span></div>
+    <div class="hours-row"><span class="hours-label">Sábado</span><span class="hours-val">10:00 AM – 2:00 PM</span></div>
+    <div class="hours-row"><span class="hours-label">Domingo</span><span class="hours-val">Cerrado</span></div>
+    <div class="hours-row"><span class="hours-label">Zona Horaria</span><span class="hours-val">CST (México/Dallas)</span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vCarrd · Digital Business Card Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+
+    <!-- ══ AUTH (LOGIN / REGISTER) VIEW ══ -->
+    <div class="auth-wrapper" id="auth-wrapper">
+        <div class="auth-form-side dark-theme">
+            <div class="auth-form-container">
+                <div class="auth-logo" style="text-align:left;">VCard-TMS<span class="dot">.</span></div>
+
+                <!-- Login Form -->
+                <form class="auth-form active" id="form-login">
+                    <h2 class="auth-title">Log In</h2>
+
+                    <button type="button" class="auth-social-btn">
+                        <img src="logogooglex.png" alt="G">
+                        Continue with Google
+                    </button>
+
+                    <div class="auth-divider"><span>OR</span></div>
+
+                    <div class="field-group dark-group">
+                        <label>Email <span class="req">*</span></label>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="field-group dark-group">
+                        <label>Password <span class="req">*</span></label>
+                        <div class="pass-wrapper">
+                            <input type="password" placeholder="Password" required>
+                            <i class="far fa-eye-slash pass-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="auth-forgot">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn primary-btn">Log In</button>
+
+                    <div class="auth-switch">
+                        New to vCarrd? <a href="#" id="go-register">Create Account</a>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form" id="form-register">
+                    <h2 class="auth-title">Create Account</h2>
+
+                    <button type="button" class="auth-social-btn">
+                        <img src="logogooglex.png" alt="G">
+                        Continue with Google
+                    </button>
+
+                    <div class="auth-divider"><span>OR</span></div>
+
+                    <div class="field-group dark-group">
+                        <label>Full Name <span class="req">*</span></label>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="field-group dark-group">
+                        <label>Email <span class="req">*</span></label>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="field-group dark-group">
+                        <label>Password <span class="req">*</span></label>
+                        <div class="pass-wrapper">
+                            <input type="password" placeholder="Password" required>
+                            <i class="far fa-eye-slash pass-icon"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-submit-btn primary-btn">Create Account</button>
+
+                    <div class="auth-switch">
+                        Already have an account? <a href="#" id="go-login">Log In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="auth-banner-side">
+            <div class="auth-banner-overlay"></div>
+            <div class="auth-banner-bg" style="background-image: url('fotologin.png');"></div>
+        </div>
+    </div>
+
+    <!-- ══ APP SHELL ══ -->
+    <div class="app-shell" id="app-shell" style="display: none;">
+
+        <!-- TOP NAV -->
+        <header class="top-nav">
+            <div class="nav-logo">VCard-TMS<span class="dot">.</span></div>
+            <div class="nav-right" style="display:flex; gap:10px;">
+                <button class="icon-btn" id="btn-demo" title="Load demo data"><i
+                        class="fas fa-wand-magic-sparkles"></i></button>
+                <button class="icon-btn" id="btn-logout" title="Log Out"><i
+                        class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <!-- MAIN: Editor + Phone Preview -->
+        <main class="workspace">
+
+            <!-- ══ LEFT: Sidebar + Panel ══ -->
+            <aside class="editor-col">
+                <div class="editor-layout">
+
+                    <!-- Sidebar icon nav -->
+                    <nav class="editor-sidebar">
+                        <div class="sidebar-avatar" id="sidebar-avatar">A</div>
+                        <div class="sidebar-sep"></div>
+                        <button class="sidebar-item active" data-sec="sec-personal" title="Personal Info"><i
+                                class="fas fa-user"></i><span>Info</span></button>
+                        <button class="sidebar-item" data-sec="sec-contact" title="Contact"><i
+                                class="fas fa-address-book"></i><span>Contact</span></button>
+                        <button class="sidebar-item" data-sec="sec-design" title="Design"><i
+                                class="fas fa-palette"></i><span>Design</span></button>
+                        <button class="sidebar-item" data-sec="sec-photo" title="Photos"><i
+                                class="fas fa-image"></i><span>Photos</span></button>
+                        <button class="sidebar-item" data-sec="sec-premium" title="Premium"><i
+                                class="fas fa-crown"></i><span>Premium</span></button>
+                        <button class="sidebar-item" data-sec="sec-share" title="Share"><i
+                                class="fas fa-share-nodes"></i><span>Share</span></button>
+                    </nav>
+
+                    <!-- Panel -->
+                    <div class="editor-panel">
+
+                        <!-- Panel header -->
+                        <div class="panel-header">
+                            <div class="panel-title" id="panel-title">Personal Info</div>
+                            <span class="panel-badge" id="panel-badge">Your Name</span>
+                        </div>
+
+                        <!-- ── SEC: Personal Info ── -->
+                        <div class="form-section active" id="sec-personal">
+                            <div class="form-section-inner">
+                                <div class="field-group">
+                                    <label><i class="fas fa-user"></i> Full Name</label>
+                                    <input id="f-name" type="text" placeholder="e.g. Andy Flores">
+                                </div>
+                                <div class="field-row">
+                                    <div class="field-group">
+                                        <label><i class="fas fa-briefcase"></i> Job Title</label>
+                                        <input id="f-job" type="text" placeholder="Sales Director">
+                                    </div>
+                                    <div class="field-group">
+                                        <label><i class="fas fa-building"></i> Company</label>
+                                        <input id="f-company" type="text" placeholder="Tech Solutions">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label><i class="fas fa-map-marker-alt"></i> Location (optional)</label>
+                                    <input id="f-location" type="text" placeholder="Mexico City, MX">
+                                </div>
+                                <div class="field-group">
+                                    <label><i class="fas fa-quote-left"></i> Bio / Tagline (optional)</label>
+                                    <textarea id="f-bio" rows="2"
+                                        placeholder="Brief professional description..."></textarea>
+                                </div>
+                                <div class="form-tip"><i class="fas fa-lightbulb"></i> Esta información aparece en tu
+                                    tarjeta y en el archivo .VCF.</div>
+                            </div>
+                        </div>
+
+                        <!-- ── SEC: Contact ── -->
+                        <div class="form-section" id="sec-contact">
+                            <div class="form-section-inner">
+                                <div class="form-tip"><i class="fas fa-toggle-on"></i> Activa o desactiva cada red. Solo
+                                    las activas aparecerán en tu tarjeta.</div>
+
+                                <!-- WhatsApp -->
+                                <div class="social-row" id="row-wa" data-key="wa">
+                                    <div class="social-toggle-wrap">
+                                        <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                            <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                            <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                        </div>
+                                        <div class="social-icon-wrap"
+                                            style="background:linear-gradient(145deg,#25d366,#128c7e)"><i
+                                                class="fab fa-whatsapp"></i></div>
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-wa" checked><span
+                                                class="toggle-track"></span></label>
+                                    </div>
+                                    <div class="social-fields" id="fields-wa">
+                                        <label>WhatsApp / Phone</label>
+                                        <input id="f-phone" type="tel" placeholder="5215512345678 (con código de país)">
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="social-row" id="row-email" data-key="email">
+                                    <div class="social-toggle-wrap">
+                                        <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                            <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                            <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                        </div>
+                                        <div class="social-icon-wrap"
+                                            style="background:linear-gradient(145deg,#2196f3,#1565c0)"><i
+                                                class="far fa-envelope"></i></div>
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-email" checked><span
+                                                class="toggle-track"></span></label>
+                                    </div>
+                                    <div class="social-fields" id="fields-email">
+                                        <label>Email Address</label>
+                                        <input id="f-email" type="email" placeholder="you@email.com">
+                                    </div>
+                                </div>
+
+                                <!-- Call -->
+                                <div class="social-row" id="row-call" data-key="call">
+                                    <div class="social-toggle-wrap">
+                                        <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                            <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                            <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                        </div>
+                                        <div class="social-icon-wrap"
+                                            style="background:linear-gradient(145deg,#4caf50,#2e7d32)"><i
+                                                class="fas fa-phone"></i></div>
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-call" checked><span
+                                                class="toggle-track"></span></label>
+                                    </div>
+                                    <div class="social-fields" id="fields-call">
+                                        <label>Phone (same as WhatsApp by default)</label>
+                                        <input id="f-call" type="tel" placeholder="Leave blank to use WhatsApp number">
+                                    </div>
+                                </div>
+
+                                <!-- LinkedIn -->
+                                <div class="social-row" id="row-linkedin" data-key="linkedin">
+                                    <div class="social-toggle-wrap">
+                                        <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                            <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                            <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                        </div>
+                                        <div class="social-icon-wrap"
+                                            style="background:linear-gradient(145deg,#0a66c2,#004182)"><i
+                                                class="fab fa-linkedin-in"></i></div>
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-linkedin"
+                                                checked><span class="toggle-track"></span></label>
+                                    </div>
+                                    <div class="social-fields" id="fields-linkedin">
+                                        <label>LinkedIn URL</label>
+                                        <input id="f-linkedin" type="url" placeholder="https://linkedin.com/in/user">
+                                    </div>
+                                </div>
+
+                                <!-- Website -->
+                                <div class="social-row" id="row-web" data-key="web">
+                                    <div class="social-toggle-wrap">
+                                        <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                            <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                            <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                        </div>
+                                        <div class="social-icon-wrap"
+                                            style="background:linear-gradient(145deg,#6366f1,#4338ca)"><i
+                                                class="fas fa-globe"></i></div>
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-web" checked><span
+                                                class="toggle-track"></span></label>
+                                    </div>
+                                    <div class="social-fields" id="fields-web">
+                                        <label>Website / Card URL</label>
+                                        <input id="f-url" type="url" placeholder="https://mysite.com">
+                                    </div>
+                                </div>
+
+                                <!-- Instagram -->
+                                <div class="social-row" id="row-instagram" data-key="instagram">
+                                    <div class="social-toggle-wrap">
+                                        <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                            <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                            <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                        </div>
+                                        <div class="social-icon-wrap"
+                                            style="background:linear-gradient(145deg,#e1306c,#833ab4)"><i
+                                                class="fab fa-instagram"></i></div>
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-instagram"><span
+                                                class="toggle-track"></span></label>
+                                    </div>
+                                    <div class="social-fields" id="fields-instagram">
+                                        <label>Instagram URL</label>
+                                        <input id="f-instagram" type="url" placeholder="https://instagram.com/user">
+                                    </div>
+                                </div>
+
+                                <!-- Twitter/X -->
+                                <div class="social-row" id="row-twitter" data-key="twitter">
+                                    <div class="social-toggle-wrap">
+                                        <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                            <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                            <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                        </div>
+                                        <div class="social-icon-wrap" style="background:#000"><i
+                                                class="fab fa-x-twitter"></i></div>
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-twitter"><span
+                                                class="toggle-track"></span></label>
+                                    </div>
+                                    <div class="social-fields" id="fields-twitter">
+                                        <label>Twitter / X URL</label>
+                                        <input id="f-twitter" type="url" placeholder="https://x.com/user">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- /sec-contact -->
+
+                        <!-- ── SEC: Design ── -->
+                        <div class="form-section" id="sec-design">
+                            <div class="form-section-inner">
+                                <div class="field-group">
+                                    <label><i class="fas fa-arrows-rotate"></i> Card Orientation</label>
+                                    <select id="f-layout">
+                                        <option value="vertical">⬆️ Vertical</option>
+                                        <option value="horizontal" selected>➡️ Horizontal (default)</option>
+                                    </select>
+                                </div>
+                                <div class="field-group">
+                                    <label><i class="fas fa-qrcode"></i> Show QR on Card</label>
+                                    <div style="display:flex; align-items:center; gap:10px; margin-top:5px;">
+                                        <label class="toggle-switch"><input type="checkbox" id="tog-qr" checked><span class="toggle-track"></span></label>
+                                        <span style="font-size:12px;color:var(--text-2);">Displays QR below social links</span>
+                                    </div>
+                                </div>
+                                <div class="design-color-row">
+                                    <label><i class="fas fa-circle-half-stroke"></i> Brand Color</label>
+                                    <div class="color-picker-wrap">
+                                        <input type="color" id="f-color" value="#aa7444">
+                                        <span class="color-hex" id="color-hex-val">#aa7444</span>
+                                    </div>
+                                </div>
+                                <div class="color-swatches-grid">
+                                    <span class="swatch sel" style="background:#aa7444" data-c="#aa7444" title="Brand"></span>
+                                    <span class="swatch" style="background:#2563eb" data-c="#2563eb" title="Royal Blue"></span>
+                                    <span class="swatch" style="background:#0a66c2" data-c="#0a66c2" title="LinkedIn"></span>
+                                    <span class="swatch" style="background:#7c3aed" data-c="#7c3aed" title="Purple"></span>
+                                    <span class="swatch" style="background:#059669" data-c="#059669" title="Green"></span>
+                                    <span class="swatch" style="background:#dc2626" data-c="#dc2626" title="Red"></span>
+                                    <span class="swatch" style="background:#ea580c" data-c="#ea580c" title="Orange"></span>
+                                    <span class="swatch" style="background:#db2777" data-c="#db2777" title="Pink"></span>
+                                    <span class="swatch" style="background:#0f766e" data-c="#0f766e" title="Teal"></span>
+                                    <span class="swatch" style="background:#b45309" data-c="#b45309" title="Amber"></span>
+                                    <span class="swatch" style="background:#1a1a1a" data-c="#1a1a1a" title="Black"></span>
+                                    <span class="swatch" style="background:#6b7280" data-c="#6b7280" title="Gray"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /sec-design -->
+
+                        <!-- ── SEC: Photos ── -->
+                        <div class="form-section" id="sec-photo">
+                            <div class="form-section-inner">
+                                <div class="form-tip"><i class="fas fa-image"></i> Sube una foto de perfil y una imagen
+                                    para el banner de tu tarjeta.</div>
+
+                                <!-- Profile Photo -->
+                                <div class="photo-upload-card">
+                                    <div class="photo-upload-preview" id="profile-preview">
+                                        <span id="profile-initials">A</span>
+                                        <img id="profile-img" src="" alt="" style="display:none;">
+                                    </div>
+                                    <div class="photo-upload-info">
+                                        <div class="photo-upload-title">Profile Photo</div>
+                                        <div class="photo-upload-sub">Recommended: 400×400 px, JPG or PNG</div>
+                                        <button class="photo-upload-btn"
+                                            onclick="document.getElementById('input-profile').click()">
+                                            <i class="fas fa-upload"></i> Upload Photo
+                                        </button>
+                                        <button class="photo-remove-btn" id="remove-profile" style="display:none"
+                                            onclick="removePhoto('profile')">
+                                            <i class="fas fa-times"></i> Remove
+                                        </button>
+                                    </div>
+                                    <input type="file" id="input-profile" accept="image/*" style="display:none">
+                                </div>
+
+                                <!-- Banner Image -->
+                                <div class="photo-upload-card banner-card">
+                                    <div class="photo-upload-banner-preview" id="banner-preview">
+                                        <div class="banner-preview-inner" id="banner-img-wrap">
+                                            <i class="fas fa-panorama"></i>
+                                            <span>No banner</span>
+                                        </div>
+                                    </div>
+                                    <div class="photo-upload-info">
+                                        <div class="photo-upload-title">Banner Image</div>
+                                        <div class="photo-upload-sub">Recommended: 1200×400 px, JPG or PNG</div>
+                                        <button class="photo-upload-btn"
+                                            onclick="document.getElementById('input-banner').click()">
+                                            <i class="fas fa-upload"></i> Upload Banner
+                                        </button>
+                                        <button class="photo-remove-btn" id="remove-banner" style="display:none"
+                                            onclick="removePhoto('banner')">
+                                            <i class="fas fa-times"></i> Remove
+                                        </button>
+                                    </div>
+                                    <input type="file" id="input-banner" accept="image/*" style="display:none">
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- /sec-photo -->
+
+                        <!-- ── SEC: Premium ── -->
+                        <div class="form-section" id="sec-premium">
+                            <div class="form-section-inner">
+
+                                <!-- DEV Toggle -->
+                                <div class="form-tip" style="margin-bottom:20px; background:#111; border:1px dashed #f59e0b; padding:10px; border-radius:8px;">
+                                    <label style="color:#f59e0b;"><i class="fas fa-flask"></i> [DEV] Simular Cuenta Premium</label>
+                                    <label class="toggle-switch" style="margin-top:5px;"><input type="checkbox" id="dev-tog-premium" checked><span class="toggle-track"></span></label>
+                                </div>
+
+                                <!-- Locked State -->
+                                <div id="premium-locked-state" style="display:none; text-align:center; padding:40px 20px;">
+                                    <i class="fas fa-lock" style="font-size:48px; color:#f59e0b; margin-bottom:20px;"></i>
+                                    <h3 style="color:var(--text); margin-bottom:10px;">Funciones Premium Bloqueadas</h3>
+                                    <p style="color:var(--text-2); font-size:14px; margin-bottom:24px;">Necesitas activar tu cuenta para acceder a estas funciones exclusivas.</p>
+                                    <button type="button" class="primary-btn" onclick="document.getElementById('premium-modal').classList.add('open')" style="width:100%; display:flex; justify-content:center; align-items:center; gap:8px;">
+                                        <i class="fas fa-crown"></i> Activar Premium Ahora
+                                    </button>
+                                </div>
+
+                                <!-- Unlocked Content -->
+                                <div id="premium-unlocked-content">
+                                    <div class="form-tip"><i class="fas fa-crown"></i> Funciones Premium activas. Toca cada módulo para abrirlo.</div>
+
+                                    <!-- Pagos y Donaciones (con toggle inline) -->
+                                    <div class="social-row" id="row-payment" data-key="payment">
+                                        <div class="social-toggle-wrap">
+                                            <div class="sort-controls" style="display:flex;flex-direction:column;margin-right:10px;">
+                                                <button type="button" class="sort-btn move-up" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-up"></i></button>
+                                                <button type="button" class="sort-btn move-down" style="background:none;border:none;color:#888;cursor:pointer;"><i class="fas fa-chevron-down"></i></button>
+                                            </div>
+                                            <div class="social-icon-wrap" style="background:linear-gradient(145deg,#f59e0b,#d97706)"><i class="fas fa-credit-card"></i></div>
+                                            <div style="flex:1; margin-left:10px;">
+                                                <span style="font-size:14px; font-weight:600; color:var(--text);">Recibir Pagos</span>
+                                                <div style="font-size:11px;color:var(--text-2);margin-top:2px;">Botón de donación en tu tarjeta</div>
+                                            </div>
+                                            <label class="toggle-switch"><input type="checkbox" id="tog-payment"><span class="toggle-track"></span></label>
+                                        </div>
+                                        <div class="social-fields" id="fields-payment">
+                                            <label>Button Label</label>
+                                            <input id="f-payment-label" type="text" placeholder="e.g. Buy me a coffee">
+                                            <label style="margin-top:8px;">Payment URL (Stripe, PayPal, etc.)</label>
+                                            <input id="f-payment-url" type="url" placeholder="https://paypal.me/user">
+                                        </div>
+                                    </div>
+
+                                    <!-- Asistencia Personalizada -->
+                                    <div class="prem-feature-card" onclick="window.open('premium-asistencia.html','_blank')">
+                                        <div class="prem-feat-left">
+                                            <div class="prem-feat-icon" style="background:linear-gradient(145deg,#059669,#047857)"><i class="fas fa-headset"></i></div>
+                                            <div class="prem-feat-text">
+                                                <div class="prem-feat-name">Asistencia Personalizada</div>
+                                                <div class="prem-feat-desc">WhatsApp y llamada directa con nuestro equipo</div>
+                                            </div>
+                                        </div>
+                                        <i class="fas fa-arrow-right prem-feat-arrow"></i>
+                                    </div>
+
+                                    <!-- Gestión de Redes -->
+                                    <div class="prem-feature-card" onclick="window.open('premium-redes.html','_blank')">
+                                        <div class="prem-feat-left">
+                                            <div class="prem-feat-icon" style="background:linear-gradient(145deg,#2563eb,#1d4ed8)"><i class="fas fa-hashtag"></i></div>
+                                            <div class="prem-feat-text">
+                                                <div class="prem-feat-name">Gestión de Redes</div>
+                                                <div class="prem-feat-desc">Arrastra y ordena tus redes desde un panel</div>
+                                            </div>
+                                        </div>
+                                        <i class="fas fa-arrow-right prem-feat-arrow"></i>
+                                    </div>
+
+                                    <!-- Control de Enlaces -->
+                                    <div class="prem-feature-card" onclick="window.open('premium-enlaces.html','_blank')">
+                                        <div class="prem-feat-left">
+                                            <div class="prem-feat-icon" style="background:linear-gradient(145deg,#7c3aed,#6d28d9)"><i class="fas fa-link"></i></div>
+                                            <div class="prem-feat-text">
+                                                <div class="prem-feat-name">Control de Enlaces</div>
+                                                <div class="prem-feat-desc">Ve quién ve tus redes y estadísticas de clics</div>
+                                            </div>
+                                        </div>
+                                        <i class="fas fa-arrow-right prem-feat-arrow"></i>
+                                    </div>
+
+                                    <!-- Marketing y Ventas -->
+                                    <div class="prem-feature-card" onclick="window.open('premium-marketing.html','_blank')">
+                                        <div class="prem-feat-left">
+                                            <div class="prem-feat-icon" style="background:linear-gradient(145deg,#dc2626,#b91c1c)"><i class="fas fa-chart-line"></i></div>
+                                            <div class="prem-feat-text">
+                                                <div class="prem-feat-name">Marketing y Ventas</div>
+                                                <div class="prem-feat-desc">Seguidores, gráficas antes/después por red</div>
+                                            </div>
+                                        </div>
+                                        <i class="fas fa-arrow-right prem-feat-arrow"></i>
+                                    </div>
+
+                                    <!-- Diseño Exclusivo -->
+                                    <div class="prem-feature-card" onclick="window.open('premium-diseno.html','_blank')">
+                                        <div class="prem-feat-left">
+                                            <div class="prem-feat-icon" style="background:linear-gradient(145deg,#db2777,#be185d)"><i class="fas fa-paint-brush"></i></div>
+                                            <div class="prem-feat-text">
+                                                <div class="prem-feat-name">Diseño Exclusivo</div>
+                                                <div class="prem-feat-desc">Paleta de colores, iconos especiales y QR premium</div>
+                                            </div>
+                                        </div>
+                                        <i class="fas fa-arrow-right prem-feat-arrow"></i>
+                                    </div>
+
+                                </div>
+                                <!-- /premium-unlocked-content -->
+
+                            </div>
+                        </div>
+                        <!-- /sec-premium -->
+
+                        <!-- ── SEC: Share & Export ── -->
+                        <div class="form-section" id="sec-share">
+                            <div class="form-section-inner">
+
+                                <!-- Download Limit Banner (basic plan) -->
+                                <div class="dl-limit-banner" id="dl-limit-banner">
+                                    <div class="dl-limit-icon"><i class="fas fa-download"></i></div>
+                                    <div class="dl-limit-text" style="flex:1;">
+                                        <h4>Descargas / Envíos básicos</h4>
+                                        <p>Plan Básico: <span id="dl-count">0</span> de 10 usos disponibles este mes</p>
+                                        <div class="dl-progress-wrap">
+                                            <div class="dl-progress-fill" id="dl-progress-fill" style="width:0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="dl-limit-count" id="dl-remaining">10</div>
+                                </div>
+
+                                <div class="share-action-card" id="btn-share-modal">
+                                    <div class="share-action-icon"
+                                        style="background:linear-gradient(135deg,#aa7444,#8b5d36)"><i
+                                            class="fas fa-qrcode"></i></div>
+                                    <div class="share-action-info">
+                                        <div class="share-action-title">Compartir Enlace & QR</div>
+                                        <div class="share-action-sub">Genera tu enlace público y código QR</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <div class="share-action-card" id="btn-download-image">
+                                    <div class="share-action-icon"
+                                        style="background:linear-gradient(135deg,#ff9f0a,#bf7500)"><i
+                                            class="fas fa-image"></i></div>
+                                    <div class="share-action-info">
+                                        <div class="share-action-title">Descargar como Imagen</div>
+                                        <div class="share-action-sub">Guarda la tarjeta como imagen PNG</div>
+                                    </div>
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="share-action-card" id="btn-vcf">
+                                    <div class="share-action-icon"
+                                        style="background:linear-gradient(135deg,#30d158,#0f8e48)"><i
+                                            class="fas fa-address-card"></i></div>
+                                    <div class="share-action-info">
+                                        <div class="share-action-title">Download .VCF</div>
+                                        <div class="share-action-sub">Add to contacts</div>
+                                    </div>
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="share-action-card" id="btn-create-card">
+                                    <div class="share-action-icon"
+                                        style="background:linear-gradient(135deg,#7c3aed,#4c1d95)"><i
+                                            class="fas fa-plus"></i></div>
+                                    <div class="share-action-info">
+                                        <div class="share-action-title">New Card</div>
+                                        <div class="share-action-sub">Start fresh with a blank card</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                                <!-- Upgrade prompt when limit reached -->
+                                <div id="dl-limit-reached" style="display:none; text-align:center; padding:16px; background:#1c1c1e; border:1px solid #f59e0b; border-radius:14px;">
+                                    <i class="fas fa-lock" style="font-size:28px;color:#f59e0b;margin-bottom:8px;"></i>
+                                    <h4 style="margin-bottom:6px;">Límite de descargas alcanzado</h4>
+                                    <p style="font-size:12px;color:#8e8e93;margin-bottom:12px;">Actualiza a Premium para descargas y envíos ilimitados.</p>
+                                    <button class="primary-btn" onclick="document.getElementById('premium-modal').classList.add('open')" style="max-width:220px;margin:0 auto;">
+                                        <i class="fas fa-crown"></i> Obtener Premium
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /sec-share -->
+
+                    </div><!-- /editor-panel -->
+                </div><!-- /editor-layout -->
+            </aside>
+
+            <!-- ══ RIGHT: Phone Preview ══ -->
+            <div class="preview-col">
+                <div class="preview-label">LIVE PREVIEW</div>
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen" id="phone-screen">
+
+                        <!-- ══ CARD PAGE ══ -->
+                        <div class="card-page" id="card-page">
+
+                            <!-- Header: banner + avatar -->
+                            <div class="cp-top-wrap" id="cp-top-wrap">
+                                <div class="cp-banner" id="cp-banner">
+                                    <img id="cp-banner-img" src="" alt=""
+                                        style="display:none; width:100%; height:100%; object-fit:cover;">
+                                </div>
+                                <div class="cp-avatar" id="cp-avatar">
+                                    <span id="cp-avatar-initials">A</span>
+                                    <img id="cp-avatar-img" src="" alt="" style="display:none;">
+                                </div>
+                            </div>
+
+                            <!-- Identity -->
+                            <div class="cp-identity">
+                                <h1 class="cp-name" id="cp-name">Your Name</h1>
+                                <div class="cp-job" id="cp-job">Job · Company</div>
+                                <div class="cp-location" id="cp-location" style="display:none"><i
+                                        class="fas fa-map-marker-alt"></i> <span id="cp-location-text"></span></div>
+                                <div class="cp-bio" id="cp-bio" style="display:none"></div>
+                            </div>
+
+                            <!-- Save Contact -->
+                            <button class="cp-save-btn" id="cp-save-btn" onclick="previewDownloadVCF()">
+                                <i class="fas fa-user-plus"></i> Save Contact
+                            </button>
+
+                            <!-- Social links grid -->
+                            <div class="cp-links" id="cp-links">
+                                <a href="#" class="cp-link-item" id="cp-wa" data-key="wa">
+                                    <div class="cp-link-icon"
+                                        style="background:linear-gradient(145deg,#25d366,#128c7e)"><i
+                                            class="fab fa-whatsapp"></i></div>
+                                    <span>WhatsApp</span>
+                                </a>
+                                <a href="#" class="cp-link-item" id="cp-call" data-key="call">
+                                    <div class="cp-link-icon"
+                                        style="background:linear-gradient(145deg,#4caf50,#2e7d32)"><i
+                                            class="fas fa-phone"></i></div>
+                                    <span>Call</span>
+                                </a>
+                                <a href="#" class="cp-link-item" id="cp-email" data-key="email">
+                                    <div class="cp-link-icon"
+                                        style="background:linear-gradient(145deg,#2196f3,#1565c0)"><i
+                                            class="far fa-envelope"></i></div>
+                                    <span>Email</span>
+                                </a>
+                                <a href="#" class="cp-link-item" id="cp-linkedin" data-key="linkedin">
+                                    <div class="cp-link-icon"
+                                        style="background:linear-gradient(145deg,#0a66c2,#004182)"><i
+                                            class="fab fa-linkedin-in"></i></div>
+                                    <span>LinkedIn</span>
+                                </a>
+                                <a href="#" class="cp-link-item" id="cp-web" data-key="web">
+                                    <div class="cp-link-icon"
+                                        style="background:linear-gradient(145deg,#6366f1,#4338ca)"><i
+                                            class="fas fa-globe"></i></div>
+                                    <span>Website</span>
+                                </a>
+                                <a href="#" class="cp-link-item" id="cp-instagram" data-key="instagram"
+                                    style="display:none">
+                                    <div class="cp-link-icon"
+                                        style="background:linear-gradient(145deg,#e1306c,#833ab4)"><i
+                                            class="fab fa-instagram"></i></div>
+                                    <span>Instagram</span>
+                                </a>
+                                <a href="#" class="cp-link-item" id="cp-twitter" data-key="twitter"
+                                    style="display:none">
+                                    <div class="cp-link-icon" style="background:#000"><i class="fab fa-x-twitter"></i>
+                                    </div>
+                                    <span>Twitter/X</span>
+                                </a>
+                                <a href="#" class="cp-link-item" id="cp-payment" data-key="payment" style="display:none; background:linear-gradient(135deg,#f59e0b,#d97706); border:none;">
+                                    <div class="cp-link-icon" style="background:rgba(255,255,255,0.2);"><i class="fas fa-credit-card"></i></div>
+                                    <span id="cp-payment-text">Payment</span>
+                                </a>
+                            </div>
+
+                            <!-- QR on Card -->
+                            <div class="cp-qr-wrap" id="cp-qr-wrap" style="display:flex;justify-content:center;padding:15px;background:#fff;border-radius:12px;margin:0 14px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+                                <img id="cp-qr-img" src="" alt="QR" style="width:140px;height:140px;object-fit:contain;">
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="cp-footer">
+                                <span class="cp-powered">Powered by <strong>vCarrd</strong></span>
+                                <button class="cp-scan-btn" id="btn-scan-me"><i class="fas fa-qrcode"></i> Scan
+                                    Me</button>
+                            </div>
+
+                        </div><!-- /card-page -->
+                    </div><!-- /phone-screen -->
+                    <div class="phone-home-bar"></div>
+                </div><!-- /phone-frame -->
+            </div><!-- /preview-col -->
+
+        </main>
+
+        <!-- Bottom nav (mobile only) -->
+        <nav class="bottom-nav">
+            <button class="bnav-item active" data-sec="sec-personal"><i
+                    class="fas fa-user"></i><span>Info</span></button>
+            <button class="bnav-item" data-sec="sec-contact"><i
+                    class="fas fa-address-book"></i><span>Contact</span></button>
+            <button class="bnav-item" data-sec="sec-design"><i class="fas fa-palette"></i><span>Design</span></button>
+            <button class="bnav-item" data-sec="sec-photo"><i class="fas fa-image"></i><span>Photos</span></button>
+            <button class="bnav-item" data-sec="sec-premium"><i class="fas fa-crown"></i><span>Premium</span></button>
+            <button class="bnav-item" data-sec="sec-share"><i class="fas fa-share-nodes"></i><span>Share</span></button>
+        </nav>
+
+    </div><!-- /app-shell -->
+
+    <!-- ══ MODALS (outside app-shell for correct layering) ══ -->
+
+    <!-- Premium Payment Modal -->
+    <div class="modal-overlay" id="premium-modal">
+        <div class="modal-box" style="max-width:420px;">
+            <div class="modal-hdr">
+                <span class="modal-title"><i class="fas fa-crown" style="color:#f59e0b;"></i> Activar Premium</span>
+                <button class="modal-close" id="premium-modal-close">×</button>
+            </div>
+            <div style="padding:20px;">
+                <p style="font-size:14px; margin-bottom:16px; color:var(--text-2);">Al activar tu plan Premium tendrás acceso a las siguientes ventajas exclusivas:</p>
+                
+                <ul style="list-style:none; padding:0; margin:0 0 20px 0; font-size:13px; color:var(--text); display:flex; flex-direction:column; gap:10px;">
+                    <li><i class="fas fa-check-circle" style="color:#059669; margin-right:6px;"></i> <b>Diseño Exclusivo:</b> Personalización avanzada, mejores fondos y animaciones.</li>
+                    <li><i class="fas fa-check-circle" style="color:#059669; margin-right:6px;"></i> <b>Recibe Pagos y Donaciones:</b> Activa botones de tarjetas de crédito y links de pago.</li>
+                    <li><i class="fas fa-check-circle" style="color:#059669; margin-right:6px;"></i> <b>Marketing y Ventas:</b> Herramientas para ventas y perfil profesional en LinkedIn.</li>
+                    <li><i class="fas fa-check-circle" style="color:#059669; margin-right:6px;"></i> <b>Control Total de Enlaces:</b> Gestión avanzada de clics e interacciones.</li>
+                    <li><i class="fas fa-check-circle" style="color:#059669; margin-right:6px;"></i> <b>Asistencia Personalizada:</b> Soporte real para integración de páginas web.</li>
+                    <li><i class="fas fa-check-circle" style="color:#059669; margin-right:6px;"></i> <b>Gestión de Redes:</b> Manejo parcial de tus redes sociales y planes de trabajo.</li>
+                </ul>
+                
+                <div style="background:var(--surface2); border-radius:8px; padding:16px; margin-bottom:16px; border:1px solid var(--border);">
+                    <div style="margin-bottom:12px;">
+                        <div style="font-size:11px; color:var(--text-2); text-transform:uppercase; font-weight:600;">Institution</div>
+                        <div style="font-size:15px; font-weight:bold; color:var(--text);">ZELLE</div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <div style="font-size:11px; color:var(--text-2); text-transform:uppercase; font-weight:600;">Email</div>
+                        <div style="font-size:15px; font-weight:bold; color:var(--text);">info@weightlossprofessionalnutrition.com</div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <div style="font-size:11px; color:var(--text-2); text-transform:uppercase; font-weight:600;">Celular Number</div>
+                        <div style="font-size:15px; font-weight:bold; color:var(--text);">(972) 607-0170</div>
+                    </div>
+                    <div>
+                        <div style="font-size:11px; color:var(--text-2); text-transform:uppercase; font-weight:600;">Cost</div>
+                        <div style="font-size:15px; font-weight:bold; color:var(--text);">$22.99 USD</div>
+                    </div>
+                </div>
+                
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <button type="button" onclick="navigator.clipboard.writeText('info@weightlossprofessionalnutrition.com');alert('Email copiado');" style="background:#046c4e; color:#fff; border:none; padding:10px 16px; border-radius:6px; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:8px;">
+                        <i class="far fa-copy"></i> Copy EMAIL
+                    </button>
+                    <span style="font-size:12px; color:var(--text-2);">Please make the payment for exactly <b>$22.99 USD</b>.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Modal -->
+    <div class="modal-overlay" id="qr-modal">
+        <div class="modal-box">
+            <div class="modal-hdr">
+                <span class="modal-title">Share Digital Card</span>
+                <button class="modal-close" id="qr-modal-close">×</button>
+            </div>
+            <div class="modal-body-qr" style="display:flex; flex-direction:column; align-items:center; gap:20px; padding:20px;">
+                <!-- Mini Card Preview -->
+                <div class="mini-card-preview" style="width:100%; border-radius:14px; overflow:hidden; background:var(--surface2); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,0.2);">
+                    <div id="mini-banner" style="height:60px; background:linear-gradient(135deg, var(--blue) 0%, var(--blue-dk) 100%); position:relative;"></div>
+                    <div style="padding:15px; text-align:center; position:relative; margin-top:-25px;">
+                        <div id="mini-avatar" style="width:50px; height:50px; border-radius:50%; border:2px solid var(--surface2); background:var(--blue); color:#fff; font-size:16px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:5px;"></div>
+                        <h4 id="mini-name" style="margin:0; font-size:15px; color:#fff;"></h4>
+                        <p id="mini-job" style="margin:2px 0 0; font-size:11px; color:var(--text-2);"></p>
+                    </div>
+                </div>
+                
+                <img id="qr-img" src="" alt="QR" style="border-radius:14px; padding:12px; background:#fff; box-shadow:0 4px 16px rgba(0,0,0,0.3); width:200px; height:200px;">
+                
+                <!-- Share Link Input -->
+                <div style="display:flex; width:100%; gap:8px;">
+                    <input type="text" id="share-link-input" readonly style="flex:1; background:var(--surface2); border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:8px; font-size:12px; outline:none;" onclick="this.select()">
+                    <button class="btn-action blue" id="btn-copy-share-link" style="border-radius:8px; font-size:12px; padding:10px 14px;"><i class="far fa-copy"></i> Copiar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HTML Code Modal -->
+    <div class="modal-overlay" id="code-modal">
+        <div class="modal-box wide">
+            <div class="modal-hdr">
+                <span class="modal-title">HTML Code — Your vCard</span>
+                <button class="modal-close" id="code-modal-close">×</button>
+            </div>
+            <div class="modal-body-code">
+                <p>Save as <code>index.html</code> and host it to publish your card:</p>
+                <textarea id="code-output" readonly spellcheck="false"></textarea>
+            </div>
+            <div class="modal-footer-btns">
+                <button class="btn-action" id="btn-copy-code"><i class="far fa-copy"></i> Copy Code</button>
+                <button class="btn-action blue" id="btn-dl-html"><i class="fas fa-download"></i> Download HTML</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- html2canvas for card-as-image download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js?v=3"></script>
+</body>
+</html>
